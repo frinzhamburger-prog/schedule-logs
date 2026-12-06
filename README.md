@@ -21,12 +21,12 @@
 
 ## Скачать и установить
 
-Готовые файлы находятся в [Releases](https://github.com/frinzhamburger-prog/schedule-logs/releases). Это предварительные сборки; успешная компиляция не означает проверку всех сценариев на устройствах.
+Готовые файлы находятся в [Releases](https://github.com/frinzhamburger-prog/schedule-logs/releases).
 
 | Платформа | Файл | Установка |
 | --- | --- | --- |
-| iPhone / iPad, iOS 16+ | `ScheduleSFEDU-iOS-no-widget-unsigned.ipa` | Подписать своим сертификатом и установить привычным способом. Это версия **без виджета**. |
-| Android 8+ | `ScheduleSFEDU-Android-widgets-debug.apk` | Скачать APK и разрешить установку из выбранного источника. APK подписан отладочным ключом. |
+| iPhone / iPad, iOS | `ScheduleSFEDU-iOS-no-widget-unsigned.ipa` | Подписать своим сертификатом и установить привычным способом. |
+| Android | `ScheduleSFEDU-Android-widgets-debug.apk` | Скачать APK и разрешить установку из выбранного источника. APK подписан отладочным ключом. |
 | Веб | [schedule-logs-web.pages.dev](https://schedule-logs-web.pages.dev/) | Открыть браузером; на iPhone: Safari → Поделиться → На экран «Домой». |
 
 Для первого получения расписания нужен интернет. Без сети доступны ранее сохранённые данные. Доступность обновлений зависит от сайтов вузов и сети; в отдельных сетях веб-версия на Cloudflare может быть недоступна.
@@ -38,23 +38,15 @@
 | Папка | Содержимое |
 | --- | --- |
 | `App/` | iOS: SwiftUI, загрузка и хранение расписания |
-| `Widget/` | Исходники экспериментального iOS-виджета; в публикуемый IPA не входит |
 | `android/` | Android: Kotlin и Jetpack Compose |
 | `web/` | PWA, Service Worker и прокси API для Cloudflare Pages |
 | `project.yml` | Конфигурация XcodeGen |
 | `ScheduleSFEDU.xcodeproj/` | Проект Xcode |
 
-## Сборка
-
-**iOS:** открыть `ScheduleSFEDU.xcodeproj` в Xcode на Mac. Для пересоздания проекта используется `xcodegen generate`. Подпись настраивается собственной командой разработчика; сертификаты и профили в репозиторий не включены. Проект содержит экспериментальное расширение виджета, которому требуется App Group `group.ru.sfedu.schedule.ios`. В готовом IPA релиза расширение исключено из пакета.
-
-**Android:** открыть `android/` в Android Studio либо использовать Gradle 8.14.6 с JDK 17 и Android SDK 36. Из папки `android` выполнить `gradle assembleDebug`; результат — `app/build/outputs/apk/debug/app-debug.apk`. Gradle Wrapper в этой копии проекта отсутствует.
-
-**Веб:** публиковать папку `web` через Cloudflare Pages с Pages Functions. Команда сборки не нужна, выходной каталог — `web`. Прокси находится в `web/functions/api/[[path]].js`; при размещении монорепозитория удобно задать корневым каталогом проекта `web`, а выходным — `.`. Простой статический сервер без Functions не предоставляет `/api`.
 
 ## Источники данных
 
 - [Расписание ЮФУ](https://schedule.sfedu.ru/) — открытый API `/APIv1`.
 - [Расписание ГУЗ](https://ruz.guz.ru/ruz/main) — открытый API `/api`.
 
-Неофициальный клиент. Проект не является официальным приложением вузов. БРС и уведомления об изменениях баллов пока не реализованы.
+Неофициальный клиент. Проект не является официальным приложением вузов.
